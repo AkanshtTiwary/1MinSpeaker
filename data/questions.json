@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "part": "Part 1",
+    "topic": "Hometown",
+    "question": "Tell me about your hometown. What do you like most about living there, and has it changed much in recent years?"
+  },
+  {
+    "id": 2,
+    "part": "Part 1",
+    "topic": "Work & Study",
+    "question": "Do you work or are you a student? What do you find most challenging about your daily routine?"
+  },
+  {
+    "id": 3,
+    "part": "Part 1",
+    "topic": "Technology",
+    "question": "How much time do you spend using your smartphone each day, and what do you mostly use it for?"
+  },
+  {
+    "id": 4,
+    "part": "Part 1",
+    "topic": "Reading",
+    "question": "Do you prefer reading physical books or e-books? Explain why and mention a book you enjoyed recently."
+  },
+  {
+    "id": 5,
+    "part": "Part 1",
+    "topic": "Food & Cooking",
+    "question": "Do you enjoy cooking at home or eating out? Describe a dish you know how to make well."
+  },
+  {
+    "id": 6,
+    "part": "Part 1",
+    "topic": "Weather",
+    "question": "What kind of weather do you enjoy most, and how does the weather affect your mood or daily plans?"
+  },
+  {
+    "id": 7,
+    "part": "Part 1",
+    "topic": "Music",
+    "question": "What type of music do you listen to when you want to relax or focus? Has your taste in music changed over time?"
+  },
+  {
+    "id": 8,
+    "part": "Part 1",
+    "topic": "Transport",
+    "question": "How do you usually commute or travel around your city? What would make public transport better where you live?"
+  },
+  {
+    "id": 9,
+    "part": "Part 1",
+    "topic": "Weekends",
+    "question": "How do you typically spend your weekends? Do you prefer planning ahead or being spontaneous?"
+  },
+  {
+    "id": 10,
+    "part": "Part 1",
+    "topic": "Sports & Fitness",
+    "question": "What do you do to stay active and healthy? Is there a sport or physical activity you would like to try?"
+  },
+  {
+    "id": 11,
+    "part": "Part 2",
+    "topic": "Memorable Trip",
+    "question": "Describe a memorable trip or journey you took. Where did you go, who were you with, and why was it unforgettable?"
+  },
+  {
+    "id": 12,
+    "part": "Part 2",
+    "topic": "Role Model",
+    "question": "Describe a person who has had a positive influence on your life. How did you meet them and what did you learn from them?"
+  },
+  {
+    "id": 13,
+    "part": "Part 2",
+    "topic": "New Skill",
+    "question": "Describe a skill you learned recently that you found useful. How did you learn it and what difficulties did you face?"
+  },
+  {
+    "id": 14,
+    "part": "Part 2",
+    "topic": "Favorite Place",
+    "question": "Describe a quiet or favorite place where you like to go to think or unwind. What does it look like and why do you like it?"
+  },
+  {
+    "id": 15,
+    "part": "Part 2",
+    "topic": "Important Decision",
+    "question": "Describe an important decision you had to make. What were your options, and how do you feel about the outcome now?"
+  },
+  {
+    "id": 16,
+    "part": "Part 2",
+    "topic": "Useful Technology",
+    "question": "Describe a piece of technology or app that you cannot live without. How does it help you and how would life be different without it?"
+  },
+  {
+    "id": 17,
+    "part": "Part 2",
+    "topic": "Celebration",
+    "question": "Describe a traditional festival or family celebration you enjoyed. What happened during the event and why was it special?"
+  },
+  {
+    "id": 18,
+    "part": "Part 2",
+    "topic": "Achievement",
+    "question": "Describe a goal you worked hard to achieve. What steps did you take and how did you celebrate when you succeeded?"
+  },
+  {
+    "id": 19,
+    "part": "Part 2",
+    "topic": "Gift",
+    "question": "Describe a meaningful gift you gave or received. Who was involved and why did that gift matter so much?"
+  },
+  {
+    "id": 20,
+    "part": "Part 2",
+    "topic": "Film or Documentary",
+    "question": "Describe a film or documentary that made you think deeply. What was it about and why would you recommend it?"
+  },
+  {
+    "id": 21,
+    "part": "Part 3",
+    "topic": "Remote Work",
+    "question": "How has remote work changed the way people collaborate, and do you think offices will ever become obsolete?"
+  },
+  {
+    "id": 22,
+    "part": "Part 3",
+    "topic": "Artificial Intelligence",
+    "question": "In what ways is artificial intelligence improving education or healthcare, and what risks should society watch out for?"
+  },
+  {
+    "id": 23,
+    "part": "Part 3",
+    "topic": "Environment",
+    "question": "Should governments focus more on regulating big corporations or encouraging individuals to adopt greener habits? Why?"
+  },
+  {
+    "id": 24,
+    "part": "Part 3",
+    "topic": "Urbanization",
+    "question": "Why are so many young people moving to major cities, and what challenges does rapid urbanization create?"
+  },
+  {
+    "id": 25,
+    "part": "Part 3",
+    "topic": "Social Media",
+    "question": "Do you think social media brings people closer together or makes them feel more isolated? Give reasons for your view."
+  },
+  {
+    "id": 26,
+    "part": "Part 3",
+    "topic": "Education",
+    "question": "Should schools prioritize practical life skills like financial literacy over traditional academic subjects? Why or why not?"
+  },
+  {
+    "id": 27,
+    "part": "Part 3",
+    "topic": "Work-Life Balance",
+    "question": "Why do many professionals struggle to maintain a healthy work-life balance today, and what can companies do to help?"
+  },
+  {
+    "id": 28,
+    "part": "Part 3",
+    "topic": "Tourism",
+    "question": "What are the positive and negative effects of international tourism on local communities and cultural heritage?"
+  },
+  {
+    "id": 29,
+    "part": "Part 3",
+    "topic": "News & Media",
+    "question": "How has the way people consume news changed over the past decade, and why is media literacy more important than ever?"
+  },
+  {
+    "id": 30,
+    "part": "Part 3",
+    "topic": "Lifelong Learning",
+    "question": "Why is continuous learning important in a fast-changing job market, and what motivates adults to keep learning new skills?"
+  }
+]

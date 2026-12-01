@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI English Speaking Coach</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">AI Speaking Coach</span>
+        <span id="mock-badge" class="badge badge-mock hidden">MOCK MODE</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary">
+        <button class="nav-btn active" data-view="practice">Practice</button>
+        <button class="nav-btn" data-view="results" id="nav-results-btn" disabled>Results</button>
+        <button class="nav-btn" data-view="history">History</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- PRACTICE VIEW -->
+    <section id="view-practice" class="view active">
+      <div class="card">
+        <div class="card-header">
+          <h1>Choose a Speaking Prompt</h1>
+          <button id="random-question-btn" type="button" class="btn btn-secondary btn-sm">
+            Random Question
+          </button>
+        </div>
+        <div class="field-group">
+          <label for="question-select">IELTS Question Bank</label>
+          <select id="question-select">
+            <option value="">Loading questions...</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="question-input">Your Question (editable or custom)</label>
+          <textarea
+            id="question-input"
+            rows="3"
+            placeholder="Select a question above or type your own speaking prompt..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="card recorder-card">
+        <h2>Record Your Answer</h2>
+        <p class="subtitle">Aim for 60–120 seconds. Speak naturally; filler words and pauses are measured.</p>
+
+        <div class="timer-display">
+          <span id="rec-indicator" class="rec-dot hidden"></span>
+          <span id="timer-text">00:00</span>
+          <span class="timer-cap">/ 02:00</span>
+        </div>
+
+        <div class="recorder-controls">
+          <button id="record-btn" type="button" class="btn btn-primary btn-lg">
+            Start Recording
+          </button>
+          <button id="stop-btn" type="button" class="btn btn-danger btn-lg hidden">
+            Stop Recording
+          </button>
+        </div>
+
+        <div id="playback-box" class="playback-box hidden">
+          <p class="playback-label">Preview your recording before submitting:</p>
+          <audio id="audio-preview" controls></audio>
+          <div class="playback-actions">
+            <button id="rerecord-btn" type="button" class="btn btn-secondary">Re-record</button>
+            <button id="analyze-btn" type="button" class="btn btn-primary">Analyze My Speech</button>
+          </div>
+        </div>
+
+        <details class="upload-fallback">
+          <summary>Or upload an audio file (WEBM, WAV, MP3, M4A, OGG &le; 10 MB)</summary>
+          <div class="upload-row">
+            <input id="audio-file-input" type="file" accept="audio/*,.webm,.wav,.mp3,.m4a,.ogg" />
+            <button id="upload-analyze-btn" type="button" class="btn btn-secondary btn-sm">
+              Analyze Uploaded File
+            </button>
+          </div>
+        </details>
+
+        <div id="practice-status" class="status-banner hidden" role="status"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-results" class="view">
+      <div id="results-empty" class="card">
+        <p>No attempt selected yet. Record an answer or pick one from History.</p>
+      </div>
+
+      <div id="results-content" class="hidden">
+        <div class="card results-header-card">
+          <div class="results-meta">
+            <span id="res-date" class="meta-pill"></span>
+            <span id="res-duration" class="meta-pill"></span>
+          </div>
+          <h2 id="res-question" class="res-question"></h2>
+          <div id="comparison-banner" class="comparison-banner hidden"></div>
+        </div>
+
+        <!-- Score Cards -->
+        <div id="score-grid" class="score-grid"></div>
+        <p class="pronunciation-note">
+          Note: Pronunciation score is estimated from Deepgram ASR word-confidence (&lt; 0.70), not acoustic phoneme analysis.
+        </p>
+
+        <!-- Deterministic Metrics -->
+        <div class="card">
+          <h3>Delivery Metrics (Computed in Python)</h3>
+          <div id="metrics-grid" class="metrics-grid"></div>
+          <div id="metrics-details" class="metrics-details"></div>
+        </div>
+
+        <!-- Highlighted Transcript -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Annotated Transcript</h3>
+            <div class="legend">
+              <span class="legend-item"><mark class="tok-filler">Filler</mark></span>
+              <span class="legend-item"><mark class="tok-lowconf">Low Confidence (&lt;0.7)</mark></span>
+            </div>
+          </div>
+          <div id="annotated-transcript" class="transcript-box"></div>
+        </div>
+
+        <!-- Strengths & Top 3 Fixes -->
+        <div class="two-col">
+          <div class="card card-accent-green">
+            <h3>Strengths</h3>
+            <ul id="res-strengths" class="clean-list"></ul>
+          </div>
+          <div class="card card-accent-blue">
+            <h3>Top 3 Fixes Next Time</h3>
+            <ol id="res-top-fixes" class="clean-list"></ol>
+          </div>
+        </div>
+
+        <!-- Grammar Fixes & Vocab Upgrades -->
+        <div class="two-col">
+          <div class="card">
+            <h3>Grammar Fixes</h3>
+            <div id="res-grammar-fixes" class="stack-list"></div>
+          </div>
+          <div class="card">
+            <h3>Vocabulary Upgrades</h3>
+            <div id="res-vocab-upgrades" class="stack-list"></div>
+          </div>
+        </div>
+
+        <!-- Upgrade Phrases & Structure Tip -->
+        <div class="two-col">
+          <div class="card">
+            <h3>Useful Upgrade Phrases</h3>
+            <ul id="res-upgrade-phrases" class="chip-list"></ul>
+          </div>
+          <div class="card">
+            <h3>Answer Structure Tip</h3>
+            <p id="res-structure-tip" class="tip-text"></p>
+          </div>
+        </div>
+
+        <!-- Stronger Answer -->
+        <div class="card card-accent-indigo">
+          <div class="card-header">
+            <h3>Stronger Answer (100–130 Words)</h3>
+            <button id="copy-stronger-btn" type="button" class="btn btn-secondary btn-sm">Copy</button>
+          </div>
+          <p id="res-stronger-answer" class="stronger-answer"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>Progress Over Time</h2>
+          <button id="refresh-history-btn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="progress-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Past Attempts</h3>
+        <div id="history-list" class="history-list">
+          <p class="muted">Loading attempts...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
