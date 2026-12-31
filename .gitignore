@@ -9,3 +9,6 @@ venv/
 data/coach.db
 data/audio/*
 !data/audio/.gitkeep
+.DS_Store
+*.log
+data/coach.db-*
